@@ -1,0 +1,183 @@
+!
+version 15.4
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname Router
+!
+!
+!
+!
+!
+!
+!
+!
+no ip cef
+no ipv6 cef
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+spanning-tree mode pvst
+!
+!
+!
+!
+!
+!
+interface GigabitEthernet0/0/0
+ no ip address
+ duplex auto
+ speed auto
+!
+!
+!
+!
+!
+!Ligaçao trunk para os postos da vlan Telefones PD (vlan 40)
+!
+interface GigabitEthernet0/0/0.40
+ encapsulation dot1Q 40
+ ip address 192.168.3.62 255.255.255.192
+!
+!
+!
+!
+!
+!Ligaçao trunk para os postos da vlan Projetos Nacionais (vlan 50)
+!
+interface GigabitEthernet0/0/0.50
+ encapsulation dot1Q 50
+ ip address 192.168.3.78 255.255.255.240
+!
+!
+!
+!
+!
+!Ligaçao trunk para os postos da vlan Projetos Internacionais (vlan 60)
+!
+interface GigabitEthernet0/0/0.60
+ encapsulation dot1Q 60
+ ip address 192.168.3.94 255.255.255.240
+!
+!
+!
+!
+!
+!Ligaçao trunk para os postos da vlan Vending machines (vlan 70)
+!
+interface GigabitEthernet0/0/0.70
+ encapsulation dot1Q 70
+ ip address 192.168.3.110 255.255.255.240
+!
+!
+!
+!
+!
+!Ligaçao trunk para os postos da vlan Suporte Informático e aplicacional (vlan 80)
+!
+interface GigabitEthernet0/0/0.80
+ encapsulation dot1Q 80
+ ip address 192.168.3.126 255.255.255.240
+!
+!
+!
+!
+!
+!Ligaçao trunk para os postos da vlan Impressoras de rede (vlan 90)
+!
+interface GigabitEthernet0/0/0.90
+ encapsulation dot1Q 90
+ ip address 192.168.3.142 255.255.255.248
+!
+!
+!
+!
+!
+!Ligaçao trunk para os postos da vlan Administração (vlan 95)
+!
+interface GigabitEthernet0/0/0.95
+ encapsulation dot1Q 95
+ ip address 192.168.3.158 255.255.255.248
+!
+interface GigabitEthernet0/0/1
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+!
+interface GigabitEthernet0/0/2
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+!
+!
+!
+!
+!
+!Ligaçao com o router do espaço de coworking
+!
+interface Serial0/1/0
+ description Ligacao Polo-Cowo
+ ip address 11.0.0.1 255.0.0.0
+!
+!
+!
+!
+!
+!Ligaçao com o router do laboratorio
+!
+interface Serial0/1/1
+ description Ligacao Polo-Lab
+ ip address 12.0.0.1 255.0.0.0
+ clock rate 2000000
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+!
+!
+!
+!
+!Protocolo RIP para a comunicaçao entre redes
+!Entre este router e o router do espaço de coworking
+!Entre este router e o router do laboratorio
+!Rede do polo de desenvolvimento
+!
+router rip
+ network 11.0.0.0
+ network 12.0.0.0
+ network 192.168.3.0
+!
+ip classless
+!
+ip flow-export version 9
+!
+!
+!
+!
+!
+!
+!
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ login
+!
+!
+!
+end
+
